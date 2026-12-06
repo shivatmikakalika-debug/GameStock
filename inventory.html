@@ -6,6 +6,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>GameStock | Game Inventory</title>
     <link rel="stylesheet" href="style.css">
+    <script src="auth.js" data-page="protected"></script>
 </head>
 
 <body class="app-body">
@@ -21,7 +22,7 @@
             <a href="inventory.html" class="active">🎮 Inventory</a>
             <a href="add-game.html">➕ Add Game</a>
             <a href="inventory.html">🔍 Search</a>
-            <a href="index.html">🚪 Logout</a>
+            <a href="index.html" class="logout-link">🚪 Logout</a>
         </nav>
 
         <p class="sidebar-footer">
@@ -59,6 +60,7 @@
                     <option value="PS5">PS5</option>
                     <option value="Xbox">Xbox</option>
                     <option value="Nintendo Switch">Nintendo Switch</option>
+                    <option value="PC">PC</option>
                 </select>
 
                 <select id="stockFilter">

@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>GameStock | Create Account</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="auth.js" data-page="public"></script>
+</head>
+<body>
+  <main class="login-container">
+    <section class="welcome">
+      <h1>🎮 GameStock</h1>
+      <h2>Join the Team.</h2>
+      <p>Create your employee account to start managing the game inventory.</p>
+    </section>
+
+    <section class="login-box">
+      <h2>Create Account</h2>
+      <p>Video Game Inventory Management System</p>
+
+      <form id="signupForm">
+        <label for="fullName">Full Name</label>
+        <input id="fullName" type="text"
+               placeholder="Enter your full name" required>
+
+        <label for="newUsername">Username</label>
+        <input id="newUsername" type="text"
+               placeholder="Choose a username" required>
+
+        <label for="newPassword">Password</label>
+        <input id="newPassword" type="password"
+               placeholder="At least 6 characters" minlength="6" required>
+
+        <label for="confirmPassword">Confirm Password</label>
+        <input id="confirmPassword" type="password"
+               placeholder="Re-enter password" required>
+
+        <button type="submit">Create Account</button>
+      </form>
+
+      <p id="message"></p>
+      <p class="switch-link">
+        Already have an account? <a href="index.html">Log in</a>
+      </p>
+      <small>Authorized Employees Only</small>
+    </section>
+  </main>
+  <script src="script.js"></script>
+</body>
+</html>

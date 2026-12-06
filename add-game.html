@@ -6,6 +6,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>GameStock | Add/Edit Game</title>
     <link rel="stylesheet" href="style.css">
+    <script src="auth.js" data-page="protected"></script>
 </head>
 
 <body class="app-body">
@@ -22,7 +23,7 @@
             <a href="inventory.html">🎮 Inventory</a>
             <a href="add-game.html" class="active">➕ Add Game</a>
             <a href="inventory.html">🔍 Search</a>
-            <a href="index.html">🚪 Logout</a>
+            <a href="index.html" class="logout-link">🚪 Logout</a>
         </nav>
 
         <p class="sidebar-footer">
@@ -39,7 +40,7 @@
                 <h1 id="formTitle">Add New Game</h1>
                 <p>Enter the game details below to add it to your inventory.</p>
             </div>
-            <span>👤 Employee</span>
+            <span class="current-user">👤 Employee</span>
         </header>
 
         <section class="inventory-section">

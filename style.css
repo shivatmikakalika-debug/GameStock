@@ -497,3 +497,20 @@ th {
         grid-template-columns: 1fr;
     }
 }
+
+/* Login / Sign up switch link */
+
+.login-box .switch-link {
+    margin-top: 20px;
+    text-align: center;
+}
+
+.switch-link a {
+    color: #087dff;
+    font-weight: bold;
+    text-decoration: none;
+}
+
+.switch-link a:hover {
+    text-decoration: underline;
+}

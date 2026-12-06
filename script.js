@@ -80,13 +80,70 @@ if (loginForm) {
 
         const message = document.getElementById("message");
 
-        if (username && password) {
-            message.style.color = "green";
-            message.textContent = "Demo login successful!";
-        } else {
+        if (!username || !password) {
             message.style.color = "red";
             message.textContent = "Please enter username and password.";
+            return;
         }
+
+        login(username, password).then(function(result) {
+            if (result.ok) {
+                message.style.color = "green";
+                message.textContent = "Login successful! Loading dashboard...";
+                window.location.href = "dashboard.html";
+            } else {
+                message.style.color = "red";
+                message.textContent = result.error;
+            }
+        });
+    });
+}
+
+// SIGN UP PAGE
+const signupForm = document.getElementById("signupForm");
+
+if (signupForm) {
+    signupForm.addEventListener("submit", function(event) {
+        event.preventDefault();
+
+        const fullName = document.getElementById("fullName").value.trim();
+        const username = document.getElementById("newUsername").value.trim();
+        const password = document.getElementById("newPassword").value;
+        const confirm = document.getElementById("confirmPassword").value;
+        const message = document.getElementById("message");
+
+        message.style.color = "red";
+
+        if (!fullName || !username || !password) {
+            message.textContent = "Please fill in every field.";
+            return;
+        }
+
+        if (!/^[A-Za-z0-9_.-]{3,20}$/.test(username)) {
+            message.textContent =
+                "Username must be 3-20 letters, numbers, _ . or -";
+            return;
+        }
+
+        if (password.length < 6) {
+            message.textContent = "Password must be at least 6 characters.";
+            return;
+        }
+
+        if (password !== confirm) {
+            message.textContent = "Passwords do not match.";
+            return;
+        }
+
+        createAccount(fullName, username, password).then(function(result) {
+            if (result.ok) {
+                message.style.color = "green";
+                message.textContent = "Account created! Loading dashboard...";
+                window.location.href = "dashboard.html";
+            } else {
+                message.textContent = result.error;
+            }
+        });
     });
 }
 
@@ -198,8 +255,10 @@ if (gameForm) {
                 return;
             }
 
+            newGame.dateAdded = games[index].dateAdded;
             games[index] = newGame;
         } else {
+            newGame.dateAdded = new Date().toISOString();
             games.push(newGame);
         }
 
@@ -308,8 +367,8 @@ function filterGames() {
 
     const filtered = getGames().filter(function(game) {
         const matchesSearch =
-            game.title.toLowerCase().includes(searchValue) ||
-            game.sku.toLowerCase().includes(searchValue);
+            String(game.title).toLowerCase().includes(searchValue) ||
+            String(game.sku).toLowerCase().includes(searchValue);
 
         const matchesPlatform =
             !platformValue || game.platform === platformValue;
