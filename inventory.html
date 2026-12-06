@@ -1,0 +1,162 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GameStock | Game Inventory</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body class="app-body">
+
+<div class="app-layout">
+
+    <!-- Sidebar -->
+    <aside class="sidebar">
+        <h2 class="brand">🎮 GameStock</h2>
+
+        <nav>
+            <a href="dashboard.html">🏠 Dashboard</a>
+            <a href="inventory.html" class="active">🎮 Inventory</a>
+            <a href="add-game.html">➕ Add Game</a>
+            <a href="inventory.html">🔍 Search</a>
+            <a href="index.html">🚪 Logout</a>
+        </nav>
+
+        <p class="sidebar-footer">
+            Good Games.<br>Great Customers.
+        </p>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="dashboard-main">
+
+        <header class="dashboard-header">
+            <div>
+                <h1>Game Inventory</h1>
+                <p>View, search, and manage video games.</p>
+            </div>
+
+            <a href="add-game.html" class="primary-link">
+                + Add New Game
+            </a>
+        </header>
+
+        <!-- Search and Filters -->
+        <section class="inventory-section">
+
+            <div class="filter-bar">
+
+                <input
+                    type="text"
+                    id="searchInput"
+                    placeholder="Search by game title or SKU..."
+                >
+
+                <select id="platformFilter">
+                    <option value="">All Platforms</option>
+                    <option value="PS5">PS5</option>
+                    <option value="Xbox">Xbox</option>
+                    <option value="Nintendo Switch">Nintendo Switch</option>
+                </select>
+
+                <select id="stockFilter">
+                    <option value="">All Stock</option>
+                    <option value="in">In Stock</option>
+                    <option value="low">Low Stock</option>
+                    <option value="out">Out of Stock</option>
+                </select>
+
+                <button onclick="filterGames()">Search</button>
+                <button onclick="resetFilters()">Reset</button>
+
+            </div>
+
+            <!-- Game Table -->
+            <div class="table-wrapper">
+
+                <table id="gameTable">
+                    <thead>
+                        <tr>
+                            <th>SKU</th>
+                            <th>Game Title</th>
+                            <th>Platform</th>
+                            <th>Genre</th>
+                            <th>Price</th>
+                            <th>Stock</th>
+                            <th>Shelf Location</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+                        <tr>
+                            <td>1001</td>
+                            <td>Minecraft</td>
+                            <td>PS5</td>
+                            <td>Adventure</td>
+                            <td>$29.99</td>
+                            <td>12</td>
+                            <td>A-1</td>
+                            <td>
+                                <button class="edit-btn">Edit</button>
+                                <button class="delete-btn">Delete</button>
+                            </td>
+                        </tr>
+
+                        <tr>
+                            <td>1002</td>
+                            <td>Call of Duty</td>
+                            <td>Xbox</td>
+                            <td>Action</td>
+                            <td>$59.99</td>
+                            <td>5</td>
+                            <td>B-2</td>
+                            <td>
+                                <button class="edit-btn">Edit</button>
+                                <button class="delete-btn">Delete</button>
+                            </td>
+                        </tr>
+
+                        <tr>
+                            <td>1003</td>
+                            <td>Mario Kart 8</td>
+                            <td>Nintendo Switch</td>
+                            <td>Racing</td>
+                            <td>$49.99</td>
+                            <td>8</td>
+                            <td>C-3</td>
+                            <td>
+                                <button class="edit-btn">Edit</button>
+                                <button class="delete-btn">Delete</button>
+                            </td>
+                        </tr>
+
+                        <tr>
+                            <td>1004</td>
+                            <td>Zelda: Tears of the Kingdom</td>
+                            <td>Nintendo Switch</td>
+                            <td>Adventure</td>
+                            <td>$69.99</td>
+                            <td>3</td>
+                            <td>C-1</td>
+                            <td>
+                                <button class="edit-btn">Edit</button>
+                                <button class="delete-btn">Delete</button>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+
+            </div>
+
+            <p id="resultCount"></p>
+
+        </section>
+    </main>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,247 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GameStock | Dashboard</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body class="app-body">
+
+<div class="app-layout">
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
+
+        <h2 class="brand">🎮 GameStock</h2>
+
+        <nav>
+            <a href="dashboard.html" class="active">
+                🏠 Dashboard
+            </a>
+
+            <a href="inventory.html">
+                🎮 Inventory
+            </a>
+
+            <a href="add-game.html">
+                ➕ Add Game
+            </a>
+
+            <a href="inventory.html">
+                🔍 Search
+            </a>
+
+            <a href="index.html">
+                🚪 Logout
+            </a>
+        </nav>
+
+        <p class="sidebar-footer">
+            Good Games.<br>
+            Great Customers.
+        </p>
+
+    </aside>
+
+    <!-- MAIN DASHBOARD -->
+    <main class="dashboard-main">
+
+        <header class="dashboard-header">
+
+            <div>
+                <h1>Inventory Dashboard</h1>
+                <p>
+                    Welcome back! Here's an overview
+                    of your game inventory.
+                </p>
+            </div>
+
+            <span>👤 Employee</span>
+
+        </header>
+
+        <!-- DASHBOARD STATISTICS -->
+        <section class="stats-grid">
+
+            <div class="stat-card">
+                <h3>🎮 Total Games</h3>
+                <strong id="totalGames">0</strong>
+            </div>
+
+            <div class="stat-card">
+                <h3>⚠️ Low Stock</h3>
+                <strong id="lowStock">0</strong>
+            </div>
+
+            <div class="stat-card">
+                <h3>📦 Out of Stock</h3>
+                <strong id="outOfStock">0</strong>
+            </div>
+
+            <div class="stat-card">
+                <h3>📈 New This Month</h3>
+                <strong id="newThisMonth">0</strong>
+            </div>
+
+        </section>
+
+        <!-- RECENT INVENTORY -->
+        <section class="inventory-section">
+
+            <div class="section-heading">
+
+                <h2>Recent Inventory</h2>
+
+                <a href="add-game.html" class="primary-link">
+                    + Add New Game
+                </a>
+
+            </div>
+
+            <div class="table-wrapper">
+
+                <table>
+
+                    <thead>
+                        <tr>
+                            <th>SKU</th>
+                            <th>Game Title</th>
+                            <th>Platform</th>
+                            <th>Genre</th>
+                            <th>Price</th>
+                            <th>Stock</th>
+                            <th>Shelf Location</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="recentInventory">
+                    </tbody>
+
+                </table>
+
+            </div>
+
+        </section>
+
+    </main>
+
+</div>
+
+<!-- JAVASCRIPT -->
+<script src="script.js"></script>
+
+<script>
+
+function updateDashboard() {
+
+    // Uses the existing getGames() function
+    // from your script.js file.
+    const games = getGames();
+
+    // TOTAL GAMES
+    document.getElementById("totalGames").textContent =
+        games.length;
+
+    // LOW STOCK: 1 to 5
+    const lowStock = games.filter(function(game) {
+        const quantity = Number(game.quantity);
+        return quantity >= 1 && quantity <= 5;
+    });
+
+    document.getElementById("lowStock").textContent =
+        lowStock.length;
+
+    // OUT OF STOCK: 0
+    const outOfStock = games.filter(function(game) {
+        return Number(game.quantity) === 0;
+    });
+
+    document.getElementById("outOfStock").textContent =
+        outOfStock.length;
+
+    // NEW THIS MONTH
+    // Existing game records do not yet save
+    // a creation date, so this counts only
+    // records that have one.
+    const now = new Date();
+
+    const newGames = games.filter(function(game) {
+
+        if (!game.dateAdded) {
+            return false;
+        }
+
+        const added = new Date(game.dateAdded);
+
+        return !isNaN(added.getTime()) &&
+            added.getMonth() === now.getMonth() &&
+            added.getFullYear() === now.getFullYear();
+
+    });
+
+    document.getElementById("newThisMonth").textContent =
+        newGames.length;
+
+    // RECENT INVENTORY TABLE
+    const tbody =
+        document.getElementById("recentInventory");
+
+    tbody.innerHTML = "";
+
+    // Display up to 10 games
+    const recentGames = games.slice(-10).reverse();
+
+    recentGames.forEach(function(game) {
+
+        const row = document.createElement("tr");
+
+        const values = [
+            game.sku,
+            game.title,
+            game.platform,
+            game.genre,
+            "$" + Number(game.price).toFixed(2),
+            game.quantity,
+            game.shelf
+        ];
+
+        values.forEach(function(value) {
+
+            const cell = document.createElement("td");
+
+            cell.textContent = value ?? "";
+
+            row.appendChild(cell);
+
+        });
+
+        tbody.appendChild(row);
+
+    });
+
+    // MESSAGE WHEN INVENTORY IS EMPTY
+    if (games.length === 0) {
+
+        const row = document.createElement("tr");
+        const cell = document.createElement("td");
+
+        cell.colSpan = 7;
+        cell.textContent = "No games in inventory.";
+
+        row.appendChild(cell);
+        tbody.appendChild(row);
+
+    }
+
+}
+
+// LOAD DASHBOARD
+updateDashboard();
+
+</script>
+
+</body>
+</html>
